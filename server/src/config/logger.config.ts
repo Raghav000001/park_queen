@@ -28,6 +28,7 @@ const logger = winston.createLogger({
       maxSize: "20m",
       maxFiles: "14d",
     }),
+    // todo => add logic to save these logs in the mongo db
   ],
 });
 

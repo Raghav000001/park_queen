@@ -27,15 +27,15 @@
         }
   }
 
-  export class notFoundError implements AppError {
-        statusCode: number;
-        message: string;
-        name: string;
-        constructor(message:string){
-             this.statusCode = 404
-             this.message = message
-             this.name = "not found error"
-        }
+  export class notFound implements AppError {
+       statusCode: number;
+       message: string;
+       name: string;
+       constructor(message:string){
+            this.statusCode = 404
+            this.message = message
+            this.name = "not found"
+       }
   }
 
 

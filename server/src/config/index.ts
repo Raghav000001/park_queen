@@ -1,10 +1,13 @@
-// all the basic configurations like port number, database url, secret key for jwt etc will be stored in this file 
 
 import dotenv from "dotenv"
 
 type Config = {
-    // we can add more configuration options types here like database url, secret key for jwt etc
     PORT: number,
+    REDIS_URL: string,
+    lockTTL: number,
+    DATABASE_URL: string,
+    DATABASE_NAME: string,
+    ORIGIN: string[],
 }
 
 
@@ -16,6 +19,11 @@ loadConfig()
 
 export const serverConfig : Config = {
    PORT: Number(process.env.PORT) || 3000, 
+   REDIS_URL: process.env.REDIS_URL || "redis://localhost:6379",
+   lockTTL: Number(process.env.LOCK_TTL) || 100000,
+   DATABASE_URL: process.env.DATABASE_URL || "",
+   DATABASE_NAME: process.env.DATABASE_NAME || "",
+   ORIGIN: process.env.ORIGIN?.split(",") || ["http://localhost:5173","http://localhost:5174"],
 }
 
 
